@@ -4,8 +4,8 @@ import com.pallux.simplejobs.SimpleJobs;
 import org.bukkit.Location;
 import org.bukkit.block.Block;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class AntiAbuseManager {
 
@@ -14,7 +14,7 @@ public class AntiAbuseManager {
 
     public AntiAbuseManager(SimpleJobs plugin) {
         this.plugin = plugin;
-        this.placedBlocks = new HashMap<>();
+        this.placedBlocks = new ConcurrentHashMap<>();
     }
 
     /**
@@ -102,9 +102,8 @@ public class AntiAbuseManager {
             return;
         }
 
-        // Run cleanup every 5 minutes (6000 ticks)
-        plugin.getServer().getScheduler().runTaskTimer(plugin,
-                this::cleanupExpired,
+        plugin.getServer().getGlobalRegionScheduler().runAtFixedRate(plugin,
+                task -> cleanupExpired(),
                 6000L,
                 6000L
         );

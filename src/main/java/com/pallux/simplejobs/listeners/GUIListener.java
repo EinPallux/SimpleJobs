@@ -5,7 +5,6 @@ import com.pallux.simplejobs.data.PlayerData;
 import com.pallux.simplejobs.jobs.Job;
 import com.pallux.simplejobs.managers.ConfigManager;
 import com.pallux.simplejobs.managers.GUIManager;
-import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -188,8 +187,7 @@ public class GUIListener implements Listener {
         InventoryHolder holder = event.getInventory().getHolder();
         if (holder instanceof GUIManager.GUIHolder) {
             // Don't clear if another GUI is about to open (delayed by 1 tick)
-            Bukkit.getScheduler().runTaskLater(plugin, () -> {
-                // Only clear if no GUI is currently open
+            plugin.getServer().getGlobalRegionScheduler().runDelayed(plugin, task -> {
                 if (!(player.getOpenInventory().getTopInventory().getHolder() instanceof GUIManager.GUIHolder)) {
                     plugin.getGUIManager().clearPlayer(player.getUniqueId());
                 }
