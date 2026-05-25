@@ -1,0 +1,56 @@
+name: SimpleJobs
+version: '1.0'
+main: com.pallux.simplejobs.SimpleJobs
+api-version: '26.1.2'
+author: Pallux
+description: The Ultimate (simple) Jobs Plugin for small-scale Servers
+softdepend: [Vault, PlaceholderAPI]
+
+commands:
+  sj:
+    description: Main SimpleJobs command
+    usage: /sj <reload|jobs|info>
+    aliases: [simplejobs]
+  jobs:
+    description: Opens the jobs GUI
+    usage: /jobs [jobname]
+
+permissions:
+  simplejobs.admin.*:
+    description: Grants all admin permissions
+    default: op
+    children:
+      simplejobs.admin.reload: true
+  simplejobs.admin.reload:
+    description: Allows reloading the plugin
+    default: op
+  simplejobs.jobs.1:
+    description: Allows joining 1 job
+    default: true
+  simplejobs.jobs.2:
+    description: Allows joining 2 jobs
+    default: false
+  simplejobs.jobs.3:
+    description: Allows joining 3 jobs
+    default: false
+  simplejobs.jobs.4:
+    description: Allows joining 4 jobs
+    default: false
+  simplejobs.jobs.5:
+    description: Allows joining 5 jobs
+    default: false
+  simplejobs.premium.10:
+    description: 10% payout multiplier
+    default: false
+  simplejobs.premium.25:
+    description: 25% payout multiplier
+    default: false
+  simplejobs.premium.50:
+    description: 50% payout multiplier
+    default: false
+  simplejobs.premium.75:
+    description: 75% payout multiplier
+    default: false
+  simplejobs.premium.100:
+    description: 100% payout multiplier
+    default: false
