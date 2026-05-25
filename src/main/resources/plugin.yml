@@ -1,5 +1,5 @@
 name: SimpleJobs
-version: '1.0'
+version: '1.1'
 main: com.pallux.simplejobs.SimpleJobs
 api-version: '26.1.2'
 author: Pallux
